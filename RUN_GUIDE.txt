@@ -1,0 +1,84 @@
+========================================================================
+📖 RUNNING GUIDE - SIGN LANGUAGE TO TEXT & SPEECH CONVERSION SYSTEM
+========================================================================
+Developed by: Abinaya B
+Updated for Python 3.14 (MediaPipe Tasks SDK Integration)
+
+---
+1. SYSTEM PREREQUISITES
+---
+Before launching the application, ensure your Linux system has the necessary
+native libraries installed for Tkinter (GUI) and Espeak (Text-to-Speech):
+
+* Debian/Ubuntu:
+  sudo apt-get update
+  sudo apt-get install python3-tk espeak -y
+
+* Arch Linux:
+  sudo pacman -S tk espeak-ng
+
+---
+2. QUICK START (RECOMMENDED)
+---
+The project includes a launcher script that automatically sets up the Python
+virtual environment, verifies dependencies, and executes the application:
+
+1. Open your terminal in the project directory.
+2. Make the runner script executable (if not already):
+   chmod +x run.sh
+3. Run the launcher:
+   ./run.sh
+
+---
+3. MANUAL STEP-BY-STEP EXECUTION
+---
+If you prefer to run the project commands manually:
+
+1. Create a Python virtual environment:
+   python3 -m venv .venv
+2. Activate the virtual environment:
+   source .venv/bin/activate
+3. Install required libraries:
+   pip install --upgrade pip
+   pip install -r requirements.txt
+4. Launch the application:
+   python main.py
+
+---
+4. MEDIAPIPE MODEL FILE
+---
+This project has been migrated to use the modern MediaPipe Tasks API. It relies
+on a pre-trained hand landmarker model file located in the project root:
+* File Name: `hand_landmarker.task`
+* Downloaded from: Google Cloud Storage bucket
+* Purpose: Provides 21 coordinates (X, Y, Z) of hand joints/landmarks in real-time.
+
+---
+5. CUSTOM MODEL TRAINING
+---
+To train the machine learning model on your own hand gestures:
+
+1. Collect Image Data:
+   * Run `python collectImgs.py`.
+   * Follow the prompt to show each gesture to your webcam and press 'Q'
+     to capture 100 sample images per gesture.
+2. Preprocess & Extract Features:
+   * Run `python createDataset.py`.
+   * This reads the collected images, extracts landmark coordinates, 
+     normalizes them, and saves the data to `data.pickle`.
+3. Train Classifier:
+   * Run `python trainClassifier.py`.
+   * This trains a Random Forest Classifier on the extracted landmarks and
+     outputs the trained model to `model.p`.
+4. Rerun App:
+   * Rerun `python main.py` or `./run.sh` to load the newly trained model!
+
+---
+6. GUI CONTROLS & SHORTCUTS
+---
+* "Reset Sentence" (Red Button): Resets the word, sentence, and GUI outputs.
+* "Pause/Play" (Blue Button): Toggles the real-time webcam feed and ML prediction.
+* "Speak Sentence" (Green Button): Speaks the current sentence using the TTS engine.
+* Developer Easter Egg: Double-click the title text or press "Ctrl + Shift + A"
+  anywhere inside the application window to view developer details.
+========================================================================
